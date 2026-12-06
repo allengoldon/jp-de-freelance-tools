@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self';">
+  <title>Kleinunternehmer § 19 UStG, MwSt.-Rechner &amp; XRechnung Pflichtfeld-Prüfer</title>
+  <meta name="description" content="100 % lokaler Brutto-Netto-Rechner für deutsche Freelancer (§ 19 UStG, 19 % &amp; 7 % MwSt.), USt-IdNr.-Prüfziffer (ISO 7064 Mod 11,10), Leitweg-ID &amp; IBAN-Validator (Mod 97-10), E-Rechnung/XRechnung-Check und PDF/CSV-Export.">
+  <link rel="canonical" href="https://allengoldon.github.io/jp-de-freelance-tools/de/">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/theme.js" defer></script>
+  <script src="../assets/js/de-core.js" defer></script>
+  <script src="../assets/js/de-app.js" defer></script>
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">DE</span>
+        <span>§ 19 UStG &amp; XRechnung Tool</span>
+      </a>
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="../index.html">Startseite</a>
+        <a href="../ja/index.html">🇯🇵 Japan (インボイス)</a>
+        <a class="active" href="./index.html">🇩🇪 Deutschland (§ 19 UStG)</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="btn btn-sm" type="button" data-label-dark="Dunkelmodus" data-label-light="Hellmodus">Dunkelmodus</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero no-print">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="badge badge-de">§ 19 UStG · EN 16931 / XRechnung</span>
+          <span class="badge badge-ok">100 % Browser-Lokal · DSGVO-freundlich</span>
+        </div>
+        <h1>Freelancer-Rechner: § 19 UStG, 19%/7% MwSt. &amp; E-Rechnung-Prüfer</h1>
+        <p class="hero-lead">
+          Berechnen Sie Netto- und Bruttobeträge präzise auf Cent-Basis, prüfen Sie deutsche USt-IdNr., Leitweg-ID und IBAN anhand offizieller ISO-7064-Prüfziffern und exportieren Sie eine druckfertige PDF-Rechnung oder CSV-Datei – ohne Server-Upload.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container workspace-grid">
+        <div class="no-print">
+          <div class="card">
+            <div class="card-head">
+              <h2>1. Besteuerung &amp; § 19 UStG Kleinunternehmer-Status</h2>
+              <span class="badge">UStG-Grenzen ab 2025</span>
+            </div>
+            <div class="form-grid">
+              <div class="field field-full">
+                <label>
+                  <input id="de-kleinunternehmer" type="checkbox">
+                  Kleinunternehmerregelung gem. § 19 UStG anwenden (keine Umsatzsteuer, Pflichthinweis aktiv)
+                </label>
+              </div>
+              <div class="field">
+                <label for="de-price-mode">Berechnungsmodus</label>
+                <select id="de-price-mode">
+                  <option value="netto" selected>Netto → Brutto (zzgl. USt)</option>
+                  <option value="brutto">Brutto → Netto (inkl. USt)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>
+                  <input id="de-is-b2g" type="checkbox">
+                  Öffentlicher Auftraggeber (B2G – Leitweg-ID Pflicht)
+                </label>
+              </div>
+              <div class="field">
+                <label for="de-prev-rev">Vorjahresumsatz Netto (EUR)</label>
+                <input id="de-prev-rev" type="number" min="0" step="100" value="18500">
+              </div>
+              <div class="field">
+                <label for="de-curr-rev">Laufender Jahresumsatz Netto (EUR)</label>
+                <input id="de-curr-rev" type="number" min="0" step="100" value="24000">
+              </div>
+            </div>
+            <div id="de-limit-status" class="status-box mt-12" role="status"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>2. Rechnungsdaten &amp; ID-Prüfer (USt-IdNr., Leitweg-ID, IBAN)</h2>
+              <span class="badge badge-ok">ISO 7064 Prüfziffern</span>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="de-invoice-no">Rechnungsnummer (BT-1)</label>
+                <input id="de-invoice-no" type="text" value="RE-2026-014">
+              </div>
+              <div class="field">
+                <label for="de-issue-date">Rechnungsdatum (BT-2)</label>
+                <input id="de-issue-date" type="date" value="2026-12-06">
+              </div>
+              <div class="field">
+                <label for="de-delivery-date">Leistungsdatum (BT-72)</label>
+                <input id="de-delivery-date" type="date" value="2026-12-05">
+              </div>
+              <div class="field">
+                <label for="de-steuernummer">Steuernummer (BT-32)</label>
+                <input id="de-steuernummer" class="mono" type="text" value="14/123/45678">
+              </div>
+              <div class="field">
+                <label for="de-seller-name">Leistender / Firma (BG-4)</label>
+                <input id="de-seller-name" type="text" value="Max Mustermann Consulting">
+              </div>
+              <div class="field">
+                <label for="de-seller-address">Anschrift Leistender</label>
+                <input id="de-seller-address" type="text" value="Musterstraße 12, 10115 Berlin">
+              </div>
+              <div class="field">
+                <label for="de-buyer-name">Rechnungsempfänger (BG-7)</label>
+                <input id="de-buyer-name" type="text" value="Beispiel GmbH">
+              </div>
+              <div class="field">
+                <label for="de-buyer-address">Anschrift Empfänger</label>
+                <input id="de-buyer-address" type="text" value="Industriestr. 8, 80333 München">
+              </div>
+              <div class="field field-full">
+                <label for="de-ust-id">Deutsche USt-IdNr. (BT-31 · DE + 9 Ziffern)</label>
+                <input id="de-ust-id" class="mono" type="text" value="DE136627286" placeholder="z. B. DE136627286">
+                <div id="de-ust-status" class="status-box mt-8" role="status"></div>
+              </div>
+              <div class="field field-full">
+                <label for="de-leitweg-id">Leitweg-ID (BT-10 · KoSIT XRechnung)</label>
+                <input id="de-leitweg-id" class="mono" type="text" value="04011000-1234512345-06" placeholder="z. B. 04011000-1234512345-06">
+                <div id="de-leitweg-status" class="status-box mt-8" role="status"></div>
+              </div>
+              <div class="field field-full">
+                <label for="de-iban">IBAN Zahlungskonto (BT-84)</label>
+                <input id="de-iban" class="mono" type="text" value="DE89 3704 0044 0532 0130 00" placeholder="DE89 3704 0044 0532 0130 00">
+                <div id="de-iban-status" class="status-box mt-8" role="status"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>3. Leistungspositionen (19 % / 7 % / 0 % MwSt.)</h2>
+              <button id="de-add-item" class="btn btn-sm btn-primary" type="button">＋ Position hinzufügen</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Beschreibung</th>
+                    <th>Menge</th>
+                    <th>Einzelpreis (EUR)</th>
+                    <th>Steuersatz</th>
+                    <th>Aktion</th>
+                  </tr>
+                </thead>
+                <tbody id="de-items-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card mb-0">
+            <div class="card-head">
+              <h2>4. E-Rechnung / XRechnung &amp; § 14 UStG Pflichtfeld-Prüfer</h2>
+            </div>
+            <ul id="de-xrechnung-list" class="checklist"></ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="card no-print">
+            <div class="card-head">
+              <h2>Steuerberechnung &amp; Export</h2>
+              <span class="badge badge-ok">Cent-genau</span>
+            </div>
+            <div class="summary-list">
+              <div class="summary-row"><span>Netto 19 % (Regelsatz)</span><strong id="de-19-net">0,00 €</strong></div>
+              <div class="summary-row"><span>USt 19 %</span><strong id="de-19-tax">0,00 €</strong></div>
+              <div class="summary-row"><span>Netto 7 % (Ermäßigt)</span><strong id="de-7-net">0,00 €</strong></div>
+              <div class="summary-row"><span>USt 7 %</span><strong id="de-7-tax">0,00 €</strong></div>
+              <div class="summary-row"><span>Steuerfrei / § 19 UStG (0 %)</span><strong id="de-0-net">0,00 €</strong></div>
+              <div class="summary-row"><span>Gesamtbetrag Netto</span><strong id="de-net-total">0,00 €</strong></div>
+              <div class="summary-row"><span>Umsatzsteuer Gesamt</span><strong id="de-tax-total">0,00 €</strong></div>
+              <div class="summary-row total"><span>Rechnungsbetrag Brutto</span><span id="de-gross-total">0,00 €</span></div>
+            </div>
+            <div id="de-legal-notice" class="notice-legal"></div>
+
+            <div class="action-bar mt-16">
+              <button id="de-export-csv" class="btn btn-primary" type="button">CSV exportieren (Excel DE)</button>
+              <button id="de-print-pdf" class="btn" type="button">Drucken / Als PDF speichern</button>
+            </div>
+          </div>
+
+          <div class="print-only-panel">
+            <div class="print-sheet">
+              <div class="print-header">
+                <div>
+                  <h2 class="print-title">RECHNUNG</h2>
+                  <div id="pv-de-seller" class="muted"></div>
+                  <div id="pv-de-tax-ids" class="mono muted"></div>
+                </div>
+                <div>
+                  <div><strong>Rechnungsnr.:</strong> <span id="pv-de-invoice-no"></span></div>
+                  <div><strong>Datum:</strong> <span id="pv-de-issue-date"></span></div>
+                  <div><strong>Leistung:</strong> <span id="pv-de-delivery-date"></span></div>
+                </div>
+              </div>
+
+              <div class="print-parties">
+                <div>
+                  <strong>Empfänger:</strong>
+                  <div id="pv-de-buyer"></div>
+                  <div id="pv-de-leitweg" class="mono muted"></div>
+                </div>
+                <div>
+                  <strong>Zahlungsverbindung:</strong>
+                  <div id="pv-de-iban" class="mono"></div>
+                  <div class="mt-8"><strong>Endbetrag:</strong> <strong id="pv-de-gross"></strong></div>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Leistung</th>
+                      <th class="num">Menge</th>
+                      <th class="num">Einzelpreis</th>
+                      <th>USt</th>
+                      <th class="num">Betrag</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pv-de-items-body"></tbody>
+                </table>
+              </div>
+
+              <div class="summary-list mt-12">
+                <div class="summary-row"><span>Anteil 19 % MwSt.</span><span id="pv-de-19-line"></span></div>
+                <div class="summary-row"><span>Anteil 7 % MwSt.</span><span id="pv-de-7-line"></span></div>
+              </div>
+              <div id="pv-de-legal" class="notice-legal"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>Deutschland Freelancer § 19 UStG &amp; XRechnung Tool</strong>
+          <p class="muted mt-8">
+            Alle Eingaben verbleiben ausschließlich in Ihrem Browser. Keine Speicherung, kein Tracking, keine Serverübertragung.
+          </p>
+        </div>
+        <div>
+          <strong>Navigation</strong>
+          <ul class="footer-links">
+            <li><a href="../index.html">Zur Startseite</a></li>
+            <li><a href="../ja/index.html">🇯🇵 Japan-Modul (インボイス制度)</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Weitere Tools von DevPulse Labs</strong>
+          <ul class="footer-links">
+            <li><a href="https://allengoldon.github.io/devpulse-tools/" rel="noopener noreferrer">DevPulse Tools (Kostenlose Browser-Utilities)</a></li>
+            <li><a href="https://apify.com/devpulse_labs" rel="noopener noreferrer">DevPulse Labs auf Apify (Automatisierung &amp; MCP)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Hinweis: Dieses Tool ersetzt keine individuelle steuerliche oder rechtliche Beratung (Steuerberater).</span>
+        <span>100% Client-Side · CSP connect-src 'none'</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

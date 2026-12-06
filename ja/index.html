@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self';">
+  <title>日本フリーランス向け インボイス・源泉徴収・電帳法 実務ツール</title>
+  <meta name="description" content="適格請求書（インボイス制度）T番号チェック、10%・8%軽減税率の税率別端数計算、源泉徴収税（10.21%/20.42%）算出、電子帳簿保存法準拠ファイル名生成、CSV・印刷PDF出力まで完全ブラウザ完結。">
+  <link rel="canonical" href="https://allengoldon.github.io/jp-de-freelance-tools/ja/">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/theme.js" defer></script>
+  <script src="../assets/js/jp-core.js" defer></script>
+  <script src="../assets/js/jp-app.js" defer></script>
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">JP</span>
+        <span>インボイス・電帳法実務ツール</span>
+      </a>
+      <nav class="nav-links" aria-label="ナビゲーション">
+        <a href="../index.html">トップ</a>
+        <a class="active" href="./index.html">🇯🇵 日本（インボイス）</a>
+        <a href="../de/index.html">🇩🇪 ドイツ（§19 UStG）</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="btn btn-sm" type="button" data-label-dark="ダーク表示" data-label-light="ライト表示">ダーク表示</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero no-print">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="badge badge-jp">適格請求書（インボイス制度）対応</span>
+          <span class="badge badge-ok">サーバー送信ゼロ · 端末内完結</span>
+        </div>
+        <h1>日本フリーランス向け 適格請求書・源泉・電帳法ツール</h1>
+        <p class="hero-lead">
+          T番号（登録番号）の形式検証、10%／8%軽減税率の税率別1回端数処理、源泉徴収税（10.21%／20.42%）計算、電子帳簿保存法に準拠したPDFファイル名自動生成、CSV・印刷PDF出力をすべてローカルで処理します。
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container workspace-grid">
+        <div class="no-print">
+          <div class="card">
+            <div class="card-head">
+              <h2>1. 請求書基本情報・T番号（登録番号）チェック</h2>
+              <span class="badge">6要件チェック連動</span>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="jp-invoice-no">請求書番号</label>
+                <input id="jp-invoice-no" type="text" value="INV-202612-001">
+              </div>
+              <div class="field">
+                <label for="jp-issue-date">取引年月日（請求日）</label>
+                <input id="jp-issue-date" type="date" value="2026-12-06">
+              </div>
+              <div class="field">
+                <label for="jp-due-date">お支払期限</label>
+                <input id="jp-due-date" type="date" value="2026-12-31">
+              </div>
+              <div class="field">
+                <label for="jp-client-name">取引先名（請求先）</label>
+                <input id="jp-client-name" type="text" value="株式会社サンプル商事">
+              </div>
+              <div class="field">
+                <label for="jp-issuer-name">発行者名（屋号・氏名）</label>
+                <input id="jp-issuer-name" type="text" value="山田 太郎（ヤマダデザイン事務所）">
+              </div>
+              <div class="field">
+                <label for="jp-t-number">適格請求書発行事業者 登録番号（T＋13桁）</label>
+                <input id="jp-t-number" class="mono" type="text" value="T7123456789012" placeholder="例: T7123456789012">
+              </div>
+              <div class="field field-full">
+                <label for="jp-issuer-address">発行者所在地・連絡先</label>
+                <input id="jp-issuer-address" type="text" value="東京都渋谷区〇〇 1-2-3">
+              </div>
+              <div class="field field-full">
+                <label for="jp-bank-info">お振込先口座</label>
+                <input id="jp-bank-info" type="text" value="〇〇銀行 渋谷支店 普通 1234567 ヤマダ タロウ">
+              </div>
+            </div>
+            <div id="jp-t-status" class="status-box mt-12" role="status"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>2. 税率・源泉徴収設定 ＆ 取引明細（10% / 8%軽減税率）</h2>
+              <button id="jp-add-item" class="btn btn-sm btn-primary" type="button">＋ 明細行を追加</button>
+            </div>
+            <div class="form-grid mb-12">
+              <div class="field">
+                <label for="jp-tax-mode">単価の入力区分</label>
+                <select id="jp-tax-mode">
+                  <option value="exclusive" selected>税抜単価（推奨）</option>
+                  <option value="inclusive">税込単価</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="jp-rounding-mode">消費税の端数処理（税率ごとに1回）</label>
+                <select id="jp-rounding-mode">
+                  <option value="floor" selected>切り捨て（一般実務）</option>
+                  <option value="round">四捨五入</option>
+                  <option value="ceil">切り上げ</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="jp-withholding-mode">源泉徴収税の区分（所得税法第204条）</label>
+                <select id="jp-withholding-mode">
+                  <option value="auto" selected>自動（100万円以下 10.21%／超部分 20.42%）</option>
+                  <option value="flat2042">一律 20.42%（非居住者等）</option>
+                  <option value="none">源泉徴収なし（法人取引等）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="jp-withholding-base">源泉徴収の対象金額</label>
+                <select id="jp-withholding-base">
+                  <option value="exclusive" selected>税抜本体価格（請求書で税額区分明記時）</option>
+                  <option value="inclusive">税込金額ベース</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>品目名・取引内容</th>
+                    <th>数量</th>
+                    <th>単価（円）</th>
+                    <th>適用税率</th>
+                    <th>源泉</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="jp-items-body"></tbody>
+              </table>
+            </div>
+            <p class="muted mt-8 mb-0">
+              ※ インボイス制度のルールに基づき、消費税の端数処理は明細行ごとではなく<strong>「税率ごとの合計額に対して1請求書あたり1回」</strong>のみ実施します。
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>3. 電子帳簿保存法（電帳法）準拠ファイル名自動生成</h2>
+              <span class="badge badge-ok">検索要件 3項目対応</span>
+            </div>
+            <div class="form-grid mb-12">
+              <div class="field">
+                <label for="jp-dencho-doctype">書類区分</label>
+                <select id="jp-dencho-doctype">
+                  <option value="請求書" selected>請求書</option>
+                  <option value="領収書">領収書</option>
+                  <option value="見積書">見積書</option>
+                  <option value="納品書">納品書</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="jp-dencho-sep">区切り文字</label>
+                <select id="jp-dencho-sep">
+                  <option value="_" selected>アンダースコア（_）</option>
+                  <option value="-">ハイフン（-）</option>
+                </select>
+              </div>
+              <div class="field field-full">
+                <label>
+                  <input id="jp-dencho-use-payout" type="checkbox">
+                  ファイル名金額に「差引振込金額（源泉徴収後）」を使用する（未チェック時は税込請求合計）
+                </label>
+              </div>
+            </div>
+            <div class="code-preview">
+              <span id="jp-dencho-preview">20261206_株式会社サンプル商事_335400_請求書_INV-202612-001.pdf</span>
+              <button id="jp-copy-filename" class="btn btn-sm" type="button">ファイル名をコピー</button>
+            </div>
+          </div>
+
+          <div class="card mb-0">
+            <div class="card-head">
+              <h2>4. 適格請求書 必須記載6要件セルフチェック</h2>
+            </div>
+            <ul id="jp-compliance-list" class="checklist"></ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="card no-print">
+            <div class="card-head">
+              <h2>計算内訳 ＆ エクスポート</h2>
+              <span class="badge badge-ok">リアルタイム計算</span>
+            </div>
+            <div class="summary-list">
+              <div class="summary-row"><span>10%標準税率 対象額（税抜）</span><strong id="jp-10-net">¥0</strong></div>
+              <div class="summary-row"><span>10%消費税額</span><strong id="jp-10-tax">¥0</strong></div>
+              <div class="summary-row"><span>8%軽減税率※ 対象額（税抜）</span><strong id="jp-8-net">¥0</strong></div>
+              <div class="summary-row"><span>8%消費税額</span><strong id="jp-8-tax">¥0</strong></div>
+              <div class="summary-row"><span>対象外・非課税</span><strong id="jp-0-net">¥0</strong></div>
+              <div class="summary-row"><span>税抜小計</span><strong id="jp-net-total">¥0</strong></div>
+              <div class="summary-row"><span>消費税合計</span><strong id="jp-tax-total">¥0</strong></div>
+              <div class="summary-row"><span>税込請求合計</span><strong id="jp-gross-total">¥0</strong></div>
+              <div class="summary-row"><span>源泉徴収対象額</span><strong id="jp-wh-base">¥0</strong></div>
+              <div class="summary-row"><span>源泉徴収税額</span><strong id="jp-wh-tax">-¥0</strong></div>
+              <div class="summary-row total"><span>差引お振込金額</span><span id="jp-net-payout">¥0</span></div>
+            </div>
+
+            <div class="action-bar mt-16">
+              <button id="jp-export-csv" class="btn btn-primary" type="button">請求書CSVをダウンロード</button>
+              <button id="jp-print-pdf" class="btn" type="button">印刷 / PDF保存（A4適格請求書）</button>
+            </div>
+          </div>
+
+          <div class="print-only-panel">
+            <div class="print-sheet">
+              <div class="print-header">
+                <div>
+                  <h2 class="print-title">御請求書（適格請求書）</h2>
+                  <p class="muted mb-0">※は軽減税率（8%）対象品目です。</p>
+                </div>
+                <div>
+                  <div><strong>請求書番号:</strong> <span id="pv-jp-invoice-no"></span></div>
+                  <div><strong>請求日:</strong> <span id="pv-jp-issue-date"></span></div>
+                  <div><strong>支払期限:</strong> <span id="pv-jp-due-date"></span></div>
+                </div>
+              </div>
+
+              <div class="print-parties">
+                <div>
+                  <strong id="pv-jp-client-name"></strong>
+                  <div class="mt-8"><strong>税込請求総額:</strong> <span id="pv-jp-gross-banner"></span></div>
+                  <div><strong>差引お振込額:</strong> <strong id="pv-jp-payout-banner"></strong></div>
+                </div>
+                <div>
+                  <strong id="pv-jp-issuer-name"></strong>
+                  <div id="pv-jp-issuer-address" class="muted"></div>
+                  <div id="pv-jp-t-number" class="mono"></div>
+                  <div id="pv-jp-bank-info" class="muted mt-8"></div>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>品目</th>
+                      <th class="num">数量</th>
+                      <th class="num">単価</th>
+                      <th>税率</th>
+                      <th class="num">金額</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pv-jp-items-body"></tbody>
+                </table>
+              </div>
+
+              <div class="summary-list mt-12">
+                <div class="summary-row"><span>10%対象（税抜）</span><span id="pv-jp-10-line"></span></div>
+                <div class="summary-row"><span>8%軽減対象（税抜）</span><span id="pv-jp-8-line"></span></div>
+                <div class="summary-row"><span>源泉徴収税額</span><span id="pv-jp-wh-line"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>日本フリーランス向け 適格請求書・電帳法ツール</strong>
+          <p class="muted mt-8">
+            入力された請求書データはブラウザ内でのみ計算され、外部サーバーへの保存・送信は行いません。
+          </p>
+        </div>
+        <div>
+          <strong>関連ツール</strong>
+          <ul class="footer-links">
+            <li><a href="../index.html">ホームへ戻る</a></li>
+            <li><a href="../de/index.html">🇩🇪 ドイツ §19 UStG / XRechnung ツール</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>DevPulse Labs エコシステム</strong>
+          <ul class="footer-links">
+            <li><a href="https://allengoldon.github.io/devpulse-tools/" rel="noopener noreferrer">DevPulse Tools（無料プライバシー重視ツール集）</a></li>
+            <li><a href="https://apify.com/devpulse_labs" rel="noopener noreferrer">DevPulse Labs on Apify（データ自動化・MCP）</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>※ 本ツールの出力結果は計算補助であり、最終的な税務申告・判断は管轄税務署または税理士にご確認ください。</span>
+        <span>100% Client-Side · CSP connect-src 'none'</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

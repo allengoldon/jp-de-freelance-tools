@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self';">
+  <title>JP &amp; DE Freelance Tax &amp; Invoice Compliance Tools — インボイス / §19 UStG</title>
+  <meta name="description" content="100%ブラウザ完結・サーバー送信ゼロの日本（インボイス制度・源泉徴収・電帳法）＆ドイツ（§19 UStG・MwSt・XRechnung/Leitweg-ID・IBAN）フリーランス向け実務コンプライアンスツール。">
+  <link rel="canonical" href="https://allengoldon.github.io/jp-de-freelance-tools/">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <script src="./assets/js/theme.js" defer></script>
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">JD</span>
+        <span>JP &amp; DE Tax Compliance</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="active" href="./index.html">Home / トップ</a>
+        <a href="./ja/index.html">🇯🇵 日本（インボイス・電帳法）</a>
+        <a href="./de/index.html">🇩🇪 Deutschland (§19 UStG / XRechnung)</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="btn btn-sm" type="button" data-label-dark="Dark Mode" data-label-light="Light Mode">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="badge badge-ok">100% Local · Zero Upload (CSP connect-src: none)</span>
+          <span class="badge">No Trackers · No External CDN</span>
+        </div>
+        <h1>日本・ドイツのフリーランス向け<br>請求書・税務コンプライアンス実務ツール</h1>
+        <p class="hero-lead">
+          Unabhängige Browser-Tools für Freelancer in <strong>Japan (インボイス制度 · 源泉徴収 · 電子帳簿保存法)</strong>
+          und <strong>Deutschland (§ 19 UStG · 19%/7% MwSt · E-Rechnung / XRechnung)</strong>.
+          すべての計算・検証・CSV/PDF生成はお使いの端末内のみで完結し、請求データが外部サーバーへ送信されることは一切ありません。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="./ja/index.html">🇯🇵 日本語版ツールを開く（インボイス・源泉・電帳法）</a>
+          <a class="btn btn-primary" href="./de/index.html">🇩🇪 Deutsches Tool öffnen (§ 19 UStG &amp; XRechnung)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2">
+        <article class="card">
+          <div class="card-head">
+            <h2>🇯🇵 日本フリーランス専区（適格請求書・電帳法）</h2>
+            <span class="badge badge-jp">日本語ネイティブ対応</span>
+          </div>
+          <p class="muted">
+            個人事業主・フリーランスの請求業務で頻出するインボイス制度・源泉徴収・電帳法を1画面で一括チェック＆出力します。
+          </p>
+          <ul class="checklist mt-12">
+            <li><span><strong>適格請求書 T番号形式チェック</strong><br><span class="muted">T＋13桁正規化・法人番号モジュラス9チェックディジット検証＋6要件セルフチェック</span></span><span class="badge badge-ok">収録</span></li>
+            <li><span><strong>10%／8%軽減税率 内訳計算</strong><br><span class="muted">税率ごとに1回の端数処理（切り捨て・四捨五入・切り上げ）／税抜・税込双方向対応</span></span><span class="badge badge-ok">収録</span></li>
+            <li><span><strong>源泉徴収税（10.21% / 20.42%）計算</strong><br><span class="muted">100万円超の段階税率・税抜／税込ベース切替・差引振込額の自動算出</span></span><span class="badge badge-ok">収録</span></li>
+            <li><span><strong>電子帳簿保存法 ファイル名生成 ＆ CSV/PDF出力</strong><br><span class="muted">YYYYMMDD_取引先_金額_請求書.pdf ワンクリックコピー＋A4印刷PDF・UTF-8 BOM付CSV</span></span><span class="badge badge-ok">収録</span></li>
+          </ul>
+          <div class="mt-16">
+            <a class="btn btn-primary" href="./ja/index.html">日本専区を開く →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2>🇩🇪 Deutschland Freelancer (§ 19 UStG &amp; XRechnung)</h2>
+            <span class="badge badge-de">Deutsch Nativ</span>
+          </div>
+          <p class="muted">
+            Präziser Brutto-Netto-Rechner und Pflichtfeld-Prüfer für deutsche Selbstständige, Kleinunternehmer und B2B/B2G-Dienstleister.
+          </p>
+          <ul class="checklist mt-12">
+            <li><span><strong>§ 19 UStG Kleinunternehmer &amp; 19% / 7% MwSt. Rechner</strong><br><span class="muted">Automatischer § 19 UStG-Hinweis, Umsatzgrenzen-Check (25.000 € / 100.000 €), Netto ↔ Brutto</span></span><span class="badge badge-ok">Enthalten</span></li>
+            <li><span><strong>USt-IdNr. Prüfziffer (ISO 7064 Mod 11,10)</strong><br><span class="muted">Mathematische BZSt-Prüfziffernvalidierung für deutsche DE-Nummern</span></span><span class="badge badge-ok">Enthalten</span></li>
+            <li><span><strong>Leitweg-ID &amp; IBAN Prüfziffer (Mod 97-10)</strong><br><span class="muted">KoSIT XRechnung BT-10 Struktur- &amp; Prüfzifferncheck sowie IBAN-Validierung</span></span><span class="badge badge-ok">Enthalten</span></li>
+            <li><span><strong>§ 14 UStG / EN 16931 Checkliste &amp; Druck-PDF / CSV</strong><br><span class="muted">Vollständige Pflichtfeldprüfung, Semikolon-CSV für Excel &amp; A4-Druckansicht</span></span><span class="badge badge-ok">Enthalten</span></li>
+          </ul>
+          <div class="mt-16">
+            <a class="btn btn-primary" href="./de/index.html">Zum deutschen Tool →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="card mb-0">
+          <div class="card-head">
+            <h2>プライバシー＆セキュリティ保証（ゼロ送信設計）</h2>
+            <span class="badge badge-ok">CSP: connect-src 'none'</span>
+          </div>
+          <div class="grid-3 mt-12">
+            <div class="status-box ok">
+              <strong>外部通信ゼロ</strong><br>
+              HTTP <code>connect-src 'none'</code> ポリシーにより、ブラウザからの外部通信・API送信・Cookieトラッキングを技術的に遮断しています。
+            </div>
+            <div class="status-box ok">
+              <strong>外部CDN・解析タグなし</strong><br>
+              Google Analytics、外部フォント、外部JSライブラリは一切読み込みません。オフライン環境でもそのまま動作します。
+            </div>
+            <div class="status-box ok">
+              <strong>法的免責事項 / Rechtlicher Hinweis</strong><br>
+              本ツールは計算・形式チェックの補助を目的としており、税理士・Steuerberaterによる個別税務判断に代わるものではありません。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>JP &amp; DE Freelance Compliance Tools</strong>
+          <p class="muted mt-8">
+            100% client-side privacy-first utilities for Japanese and German independent professionals.
+          </p>
+        </div>
+        <div>
+          <strong>Tools / ツール</strong>
+          <ul class="footer-links">
+            <li><a href="./ja/index.html">🇯🇵 インボイス・源泉・電帳法ツール</a></li>
+            <li><a href="./de/index.html">🇩🇪 § 19 UStG &amp; XRechnung-Prüfer</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>More DevPulse Labs Utilities</strong>
+          <ul class="footer-links">
+            <li><a href="https://allengoldon.github.io/devpulse-tools/" rel="noopener noreferrer">DevPulse Tools（無料ローカル業務ツール集）</a></li>
+            <li><a href="https://apify.com/devpulse_labs" rel="noopener noreferrer">DevPulse Labs on Apify（自動化データ・MCPツール）</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Zero-upload static web app · Runs strictly in your browser</span>
+        <span>Built by DevPulse Labs</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

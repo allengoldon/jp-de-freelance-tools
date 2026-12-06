@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://allengoldon.github.io/jp-de-freelance-tools/sitemap.xml
