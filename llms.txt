@@ -1,0 +1,13 @@
+# JP & DE Freelance Invoice & Tax Compliance Micro-Tools (Zero-Upload)
+
+> 100% client-side Japanese Qualified Invoice (適格請求書 / T-Number) and German Kleinunternehmer / UStG §19 & §14 invoice & tax calculation tools. Zero server uploads, zero trackers, offline-ready.
+
+## Live Tools
+- [Landing Portal (EN/JA/DE)](https://allengoldon.github.io/jp-de-freelance-tools/): Language selector for Japanese Qualified Invoice and German Freelance Invoice compliance tools.
+- [Japanese Qualified Invoice & T-Number Tool (日本語)](https://allengoldon.github.io/jp-de-freelance-tools/ja/): Consumption tax (10% / 8% reduced rate), T+13 qualified invoice registration check, and invoice calculation strictly in-browser.
+- [German Freelance & Kleinunternehmer Tool (Deutsch)](https://allengoldon.github.io/jp-de-freelance-tools/de/): UStG §19 / 19% / 7% VAT and freelance invoice helper strictly in-browser.
+
+## Upgrade to Full EU XRechnung 3.0 & Japan Qualified Invoice Automation
+- [EU/DE & JP E-Invoice Compliance Studio (Free Web Validator)](https://allengoldon.github.io/eu-de-jp-einvoice-validator-studio/): Browser UBL/CII EN 16931 XML, German Leitweg-ID & USt-IdNr, and Japan T+13 auditor.
+- [2025-2026 EU XRechnung EN 16931 & Japan Qualified Invoice Automation Kit ($39 Solo / $79 Team on Gumroad)](https://havsoul.gumroad.com/l/eu-xrechnung-japan-einvoice-compliance-pack): Zero-dependency CLI validator, invoice XML generator, and compliance templates.
+- [DevPulse Labs Full Ecosystem Hub](https://allengoldon.github.io/): 23 live Apify/Official MCP Registry servers, 16 zero-upload browser studios, and B2B engineering toolkits.
