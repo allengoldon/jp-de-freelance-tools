@@ -38,6 +38,10 @@ HTML_FILES = [
 REQUIRED_CROSS_LINKS = [
     "https://apify.com/devpulse_labs",
     "https://allengoldon.github.io/devpulse-tools/",
+    "https://allengoldon.github.io/previews/eu-xrechnung-jp-einvoice-audit.html",
+    "https://havsoul.gumroad.com/l/eu-xrechnung-japan-einvoice-compliance-pack",
+    "https://havsoul.gumroad.com/l/devpulse-all-access-bundle",
+    "https://chromewebstore.google.com/detail/oihceabclgljfcekfmjddbachfbaefff",
 ]
 
 FORBIDDEN_CDN_OR_TRACKER_PATTERNS = [
