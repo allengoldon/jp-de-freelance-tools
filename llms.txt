@@ -7,7 +7,11 @@
 - [Japanese Qualified Invoice & T-Number Tool (日本語)](https://allengoldon.github.io/jp-de-freelance-tools/ja/): Consumption tax (10% / 8% reduced rate), T+13 qualified invoice registration check, and invoice calculation strictly in-browser.
 - [German Freelance & Kleinunternehmer Tool (Deutsch)](https://allengoldon.github.io/jp-de-freelance-tools/de/): UStG §19 / 19% / 7% VAT and freelance invoice helper strictly in-browser.
 
-## Upgrade to Full EU XRechnung 3.0 & Japan Qualified Invoice Automation
+## Upgrade to Full EU XRechnung 3.0, Japan Qualified Invoice & Local CSV Automation
+- [Live White-Label EN/DE/JA E-Invoice Audit Dossier Preview (Print to PDF)](https://allengoldon.github.io/previews/eu-xrechnung-jp-einvoice-audit.html): Real sanitized printable batch compliance report preview.
+- [2025-2026 EU XRechnung EN 16931 & Japan Qualified Invoice Automation Kit ($39 Solo / $79 Team on Gumroad)](https://havsoul.gumroad.com/l/eu-xrechnung-japan-einvoice-compliance-pack): Zero-dependency Python 3.9+ batch XML/JSON validator, GitHub Actions CI gate, and EN/DE/JA white-label PDF dossier engine.
 - [EU/DE & JP E-Invoice Compliance Studio (Free Web Validator)](https://allengoldon.github.io/eu-de-jp-einvoice-validator-studio/): Browser UBL/CII EN 16931 XML, German Leitweg-ID & USt-IdNr, and Japan T+13 auditor.
-- [2025-2026 EU XRechnung EN 16931 & Japan Qualified Invoice Automation Kit ($39 Solo / $79 Team on Gumroad)](https://havsoul.gumroad.com/l/eu-xrechnung-japan-einvoice-compliance-pack): Zero-dependency CLI validator, invoice XML generator, and compliance templates.
+- [Local CSV & Invoice Instant Auditor Chrome Extension (267+ installs, connect-src 'none')](https://chromewebstore.google.com/detail/oihceabclgljfcekfmjddbachfbaefff) · [Pro License ($29 Lifetime / $79 5-Seat Team)](https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro) · [Free Browser CSV Sandbox](https://allengoldon.github.io/demos/local-csv-invoice-auditor-sandbox.html)
+- [Germany XRechnung EN 16931 & Japan Qualified Invoice Technical Guide](https://allengoldon.github.io/guides/germany-xrechnung-en16931-japan-qualified-invoice-guide.html)
+- [DevPulse All-Access Bundle ($99 Solo / $149 Agency Unlimited)](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
 - [DevPulse Labs Full Ecosystem Hub](https://allengoldon.github.io/): 23 live Apify/Official MCP Registry servers, 16 zero-upload browser studios, and B2B engineering toolkits.

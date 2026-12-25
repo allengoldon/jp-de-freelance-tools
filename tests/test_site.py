@@ -39,7 +39,11 @@ REQUIRED_CROSS_LINKS = [
     "https://apify.com/devpulse_labs",
     "https://allengoldon.github.io/devpulse-tools/",
     "https://allengoldon.github.io/previews/eu-xrechnung-jp-einvoice-audit.html",
+    "https://allengoldon.github.io/eu-de-jp-einvoice-validator-studio/",
+    "https://allengoldon.github.io/demos/local-csv-invoice-auditor-sandbox.html",
+    "https://allengoldon.github.io/guides/germany-xrechnung-en16931-japan-qualified-invoice-guide.html",
     "https://havsoul.gumroad.com/l/eu-xrechnung-japan-einvoice-compliance-pack",
+    "https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro",
     "https://havsoul.gumroad.com/l/devpulse-all-access-bundle",
     "https://chromewebstore.google.com/detail/oihceabclgljfcekfmjddbachfbaefff",
 ]
@@ -210,6 +214,20 @@ class JpDeComplianceSiteTests(unittest.TestCase):
             f"jsc failed with code {res.returncode}\nSTDOUT:\n{res.stdout}\nSTDERR:\n{res.stderr}",
         )
         self.assertIn("ALL JS UNIT TESTS PASSED", res.stdout)
+
+    def test_trilingual_conversion_modules_present_and_print_hidden(self) -> None:
+        root_html = (PROJECT_ROOT / "index.html").read_text(encoding="utf-8")
+        ja_html = (PROJECT_ROOT / "ja" / "index.html").read_text(encoding="utf-8")
+        de_html = (PROJECT_ROOT / "de" / "index.html").read_text(encoding="utf-8")
+
+        for rel, content in (("index.html", root_html), ("ja/index.html", ja_html), ("de/index.html", de_html)):
+            self.assertIn('class="dp-wl-section no-print"', content, f"{rel} banner must be print-hidden")
+            self.assertIn("267+", content, f"{rel} missing 267+ install proof point")
+
+        self.assertIn("白標監査PDFサンプルを見る", ja_html)
+        self.assertIn("Chrome拡張を無料インストール", ja_html)
+        self.assertIn("White-Label-PDF-Vorschau öffnen", de_html)
+        self.assertIn("Chrome-Erweiterung kostenlos installieren", de_html)
 
 
 if __name__ == "__main__":

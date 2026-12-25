@@ -32,3 +32,10 @@ Live Portal: `https://allengoldon.github.io/jp-de-freelance-tools/`
 ```bash
 python3 -B -m unittest discover -s tests -v
 ```
+
+## Companion Batch & Chrome Extensions (Zero-Upload)
+
+- **Live White-Label E-Invoice Audit PDF Preview:** [eu-xrechnung-jp-einvoice-audit.html](https://allengoldon.github.io/previews/eu-xrechnung-jp-einvoice-audit.html)
+- **EU XRechnung EN 16931 & Japan Qualified Invoice Batch Kit (`$39` Solo / `$79` Team):** [Gumroad](https://havsoul.gumroad.com/l/eu-xrechnung-japan-einvoice-compliance-pack) · [Free XML Validator Studio](https://allengoldon.github.io/eu-de-jp-einvoice-validator-studio/) · [Implementation Guide](https://allengoldon.github.io/guides/germany-xrechnung-en16931-japan-qualified-invoice-guide.html)
+- **Local CSV & Invoice Instant Auditor (`267+` installs, `connect-src 'none'`):** [Chrome Web Store](https://chromewebstore.google.com/detail/oihceabclgljfcekfmjddbachfbaefff) · [Pro License (`$29` / `$79`)](https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro) · [Browser CSV Sandbox](https://allengoldon.github.io/demos/local-csv-invoice-auditor-sandbox.html)
+- **DevPulse All-Access Bundle (`$99` Solo / `$149` Agency Unlimited):** [Gumroad](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
